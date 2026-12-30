@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>대호산업 — 50년 가죽·원단 재단 전문 (철형·프레스·손재단)</title>
-<meta name="description" content="약 50년 경력의 가죽·원단 재단 전문 대호산업. 철형, 프레스, 손재단으로 가죽·PVC·레자를 정확하게 재단하는 임가공 업체입니다. 상담 010-6247-5179 (서울 중랑구)." />
-<meta name="keywords" content="가죽 재단, 원단 재단, 철형, 프레스, 손재단, 임가공, PVC, 레자, 레자가죽, 대호산업, 중랑구 재단, 재단 임가공" />
+<title>대호산업 — 50년 원단 재단 전문 (철형·프레스·손재단)</title>
+<meta name="description" content="약 50년 경력의 원단 재단 전문 대호산업. 철형, 프레스, 손재단으로 각종 원단·PVC·레자를 정확하게 재단하는 임가공 업체입니다. 상담 010-6247-5179 (서울 중랑구)." />
+<meta name="keywords" content="원단 재단, 재단 전문, 철형, 프레스, 손재단, 임가공, PVC, 레자, 대호산업, 중랑구 재단, 재단 임가공" />
 <meta name="author" content="대호산업" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="대호산업 — 50년 가죽·원단 재단 전문" />
-<meta property="og:description" content="철형·프레스·손재단으로 가죽, PVC, 레자를 정확하게 재단합니다. 상담 010-6247-5179" />
+<meta property="og:title" content="대호산업 — 50년 원단 재단 전문" />
+<meta property="og:description" content="철형·프레스·손재단으로 각종 원단, PVC, 레자를 정확하게 재단합니다. 상담 010-6247-5179" />
 <meta property="og:image" content="images/01_cover.jpg" />
 <meta property="og:locale" content="ko_KR" />
 
@@ -30,8 +30,8 @@
     --ink:    #2A333B;  /* 본문 */
     --steel:  #6B6557;  /* 보조 라벨 (웜 그레이) */
     --line:   #E4DBCB;  /* 헤어라인(웜) */
-    --tan:    #A96A30;  /* 가죽 코냑 포인트 */
-    --tan-d:  #6E4624;  /* 짙은 가죽 */
+    --tan:    #A96A30;  /* 코냑 포인트 */
+    --tan-d:  #6E4624;  /* 짙은 코냑 톤 */
     --measure: 64ch;
   }
 
@@ -52,7 +52,7 @@
   a { color: inherit; }
   img { display:block; max-width:100%; }
 
-  /* 가죽 질감 레이어(SVG 노이즈) */
+  /* 질감 레이어(SVG 노이즈) */
   .leather { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
   svg.defs { position:absolute; width:0; height:0; }
 
@@ -80,7 +80,7 @@
   .topcall:hover{ background:var(--navy); color:#fff; }
   @media (max-width:560px){ .topcall .lbl{ display:none; } }
 
-  /* ───────── 히어로 (가죽 파치먼트 질감) ───────── */
+  /* ───────── 히어로 (파치먼트 질감) ───────── */
   .hero{ position:relative; overflow:hidden; background: var(--cream); border-bottom:1px solid var(--line); }
   .hero-bg{ position:absolute; inset:0; z-index:0; }
   .hero-bg img{ width:100%; height:100%; object-fit:cover; object-position:center 42%; }
@@ -88,7 +88,7 @@
     background: linear-gradient(100deg,
       rgb(236,225,206) 0%, rgba(236,225,206,.95) 36%,
       rgba(236,225,206,.62) 60%, rgba(236,225,206,.18) 100%); }
-  /* 가죽 질감 — 왼쪽 글자 영역에만, 사진 쪽으로 사라짐 */
+  /* 질감 — 왼쪽 글자 영역에만, 사진 쪽으로 사라짐 */
   .hero .leather-tex{ position:absolute; inset:0; z-index:2; width:100%; height:100%; opacity:.92;
     -webkit-mask-image: linear-gradient(100deg, #000 0%, #000 32%, rgba(0,0,0,.45) 52%, transparent 70%);
             mask-image: linear-gradient(100deg, #000 0%, #000 32%, rgba(0,0,0,.45) 52%, transparent 70%); }
@@ -178,7 +178,7 @@
   .method p{ margin:.7rem 0 0; font-size:.99rem; color:var(--ink); }
   @media (max-width:760px){ .methods{ grid-template-columns:1fr; } }
 
-  /* 취급 소재 — 진한 가죽 질감 밴드 */
+  /* 취급 소재 — 진한 질감 밴드 */
   .materials{ position:relative; overflow:hidden; background:var(--tan-d); color:#F5ECDD; }
   .materials .wrap{ position:relative; z-index:1; }
   .materials .eyebrow{ color:#E7C9A0; }
@@ -255,7 +255,7 @@
 </head>
 <body>
 
-<!-- 가죽 질감 필터 정의 -->
+<!-- 질감 필터 정의 -->
 <svg class="defs" aria-hidden="true">
   <filter id="leatherLight" x="0" y="0" width="100%" height="100%">
     <feTurbulence type="fractalNoise" baseFrequency="0.55 0.62" numOctaves="4" seed="11" stitchTiles="stitch" result="n"/>
@@ -304,7 +304,7 @@
         </div>
         <p class="tape-cap">50년을 재어 온 정확함. 수량과 소재에 꼭 맞게 잘라 드립니다.</p>
 
-        <p class="lead">철형과 프레스, 그리고 손재단. 가죽과 PVC, 레자까지 다양한 원단을 모양 그대로 정확하게 잘라 드립니다.</p>
+        <p class="lead">철형과 프레스, 그리고 손재단. PVC와 레자를 비롯한 다양한 원단을 모양 그대로 정확하게 잘라 드립니다.</p>
 
         <div class="cta-row">
           <a class="btn" href="#methods">재단 방식 보기</a>
@@ -324,7 +324,7 @@
         </div>
         <dl class="facts">
           <div><dt>경력</dt><dd>약 50년</dd></div>
-          <div><dt>전문</dt><dd>가죽·원단 재단 임가공</dd></div>
+          <div><dt>전문</dt><dd>원단 재단 임가공</dd></div>
           <div><dt>방식</dt><dd>철형 · 프레스 · 손재단</dd></div>
           <div><dt>위치</dt><dd>서울 중랑구 면목동</dd></div>
         </dl>
@@ -350,7 +350,7 @@
           <div class="ph"><img src="images/05.jpg" alt="재단 프레스 기계와 재단된 원단" width="400" height="440" loading="lazy" /></div>
           <div class="body">
             <h3>프레스 <span class="en">PRESS CUTTING</span></h3>
-            <p>프레스로 눌러 두꺼운 가죽이나 여러 겹의 원단도 눌림·밀림 없이 깔끔하게 잘라 냅니다. 균일한 단면이 필요한 작업에 적합합니다.</p>
+            <p>프레스로 눌러 두껍거나 여러 겹인 원단도 눌림·밀림 없이 깔끔하게 잘라 냅니다. 균일한 단면이 필요한 작업에 적합합니다.</p>
           </div>
         </article>
         <article class="method">
@@ -364,7 +364,7 @@
     </div>
   </section>
 
-  <!-- 취급 소재 (가죽 질감 밴드) -->
+  <!-- 취급 소재 (질감 밴드) -->
   <section class="materials">
     <svg class="leather" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" filter="url(#leatherDark)"/></svg>
     <div class="wrap">
@@ -372,13 +372,13 @@
         <div>
           <p class="eyebrow">취급 소재</p>
           <ul class="mat-list">
-            <li>가죽<small>천연가죽 · 소가죽</small></li>
+            <li>원단<small>천 · 섬유류</small></li>
             <li>PVC<small>방수·내구 원단</small></li>
-            <li>레자<small>합성피혁(인조가죽)</small></li>
+            <li>레자<small>합성피혁(인조)</small></li>
           </ul>
         </div>
         <figure class="mat-photo" style="margin:0;">
-          <img src="images/09.jpg" alt="가죽, 레자, PVC 등 다루는 다양한 원단 롤" width="400" height="533" loading="lazy" />
+          <img src="images/09.jpg" alt="레자, PVC 등 다루는 다양한 원단 롤" width="400" height="533" loading="lazy" />
         </figure>
       </div>
     </div>
@@ -448,9 +448,9 @@
   <div class="wrap">
     <div>
       <a class="brand" href="#top">대호산업</a>
-      <p style="margin:.6rem 0 0;">약 50년 가죽·원단 재단 전문 · 서울 중랑구 · 010-6247-5179</p>
+      <p style="margin:.6rem 0 0;">약 50년 원단 재단 전문 · 서울 중랑구 · 010-6247-5179</p>
     </div>
-    <p class="tags">가죽 재단 · 원단 재단 · 철형 · 기계재단 · 손재단 · 프레스 · 임가공 · PVC · 레자가죽</p>
+    <p class="tags">원단 재단 · 철형 · 기계재단 · 손재단 · 프레스 · 임가공 · PVC · 레자</p>
   </div>
 </footer>
 
