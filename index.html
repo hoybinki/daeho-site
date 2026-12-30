@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>대호산업 — 50년 가죽·원단 재단 전문 (철형·프레스·손재단)</title>
+<meta name="description" content="약 50년 경력의 가죽·원단 재단 전문 대호산업. 철형, 프레스, 손재단으로 가죽·PVC·레자를 정확하게 재단하는 임가공 업체입니다. 상담 010-6247-5179 (서울 중랑구)." />
+<meta name="keywords" content="가죽 재단, 원단 재단, 철형, 프레스, 손재단, 임가공, PVC, 레자, 레자가죽, 대호산업, 중랑구 재단, 재단 임가공" />
+<meta name="author" content="대호산업" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="대호산업 — 50년 가죽·원단 재단 전문" />
+<meta property="og:description" content="철형·프레스·손재단으로 가죽, PVC, 레자를 정확하게 재단합니다. 상담 010-6247-5179" />
+<meta property="og:image" content="images/01_cover.jpg" />
+<meta property="og:locale" content="ko_KR" />
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --paper:  #F5EEE1;  /* 따뜻한 아이보리 (기본) */
+    --mist:   #EBE1CE;  /* 따뜻한 샌드 — 섹션 교차 */
+    --cream:  #ECE1CE;  /* 히어로 파치먼트 */
+    --navy:   #163A59;  /* 주색 — 신뢰 */
+    --navy-d: #0E273D;  /* 푸터 등 짙은 네이비 */
+    --ink:    #2A333B;  /* 본문 */
+    --steel:  #6B6557;  /* 보조 라벨 (웜 그레이) */
+    --line:   #E4DBCB;  /* 헤어라인(웜) */
+    --tan:    #A96A30;  /* 가죽 코냑 포인트 */
+    --tan-d:  #6E4624;  /* 짙은 가죽 */
+    --measure: 64ch;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){ html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Nanum Gothic", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size: clamp(16px, 1.05vw + 13px, 19px);
+    line-height: 1.72; letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  .myung { font-family: "Nanum Gothic", serif; }
+  .wrap { width: min(1180px, 100% - 2.4rem); margin-inline: auto; }
+  a { color: inherit; }
+  img { display:block; max-width:100%; }
+
+  /* 가죽 질감 레이어(SVG 노이즈) */
+  .leather { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+  svg.defs { position:absolute; width:0; height:0; }
+
+  /* ───────── 상단 바 ───────── */
+  .topbar {
+    position: static;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .wrap { display:flex; align-items:center; justify-content:space-between; min-height:64px; gap:1rem; }
+  .brand {
+    font-family:"Nanum Gothic", serif; font-weight:800; color: var(--navy);
+    font-size:1.34rem; letter-spacing:.02em; text-decoration:none;
+    display:inline-flex; align-items:center; gap:.6rem;
+  }
+  .brand::before{
+    content:""; width:20px; height:20px; background: var(--tan);
+    clip-path: polygon(0 22%, 22% 22%, 22% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .topcall{
+    text-decoration:none; font-weight:700; font-size:.98rem; color: var(--navy);
+    padding:.5rem 1rem; border:1px solid var(--navy); border-radius:3px;
+    white-space:nowrap; transition:.2s;
+  }
+  .topcall:hover{ background:var(--navy); color:#fff; }
+  @media (max-width:560px){ .topcall .lbl{ display:none; } }
+
+  /* ───────── 히어로 (가죽 파치먼트 질감) ───────── */
+  .hero{ position:relative; overflow:hidden; background: var(--cream); border-bottom:1px solid var(--line); }
+  .hero-bg{ position:absolute; inset:0; z-index:0; }
+  .hero-bg img{ width:100%; height:100%; object-fit:cover; object-position:center 42%; }
+  .hero .scrim{ position:absolute; inset:0; z-index:1;
+    background: linear-gradient(100deg,
+      rgb(236,225,206) 0%, rgba(236,225,206,.95) 36%,
+      rgba(236,225,206,.62) 60%, rgba(236,225,206,.18) 100%); }
+  /* 가죽 질감 — 왼쪽 글자 영역에만, 사진 쪽으로 사라짐 */
+  .hero .leather-tex{ position:absolute; inset:0; z-index:2; width:100%; height:100%; opacity:.92;
+    -webkit-mask-image: linear-gradient(100deg, #000 0%, #000 32%, rgba(0,0,0,.45) 52%, transparent 70%);
+            mask-image: linear-gradient(100deg, #000 0%, #000 32%, rgba(0,0,0,.45) 52%, transparent 70%); }
+  .hero .wrap{ position:relative; z-index:3; }
+  .hero-grid{
+    max-width: 650px;
+    padding: clamp(3.2rem,6vw,5.8rem) 0 clamp(2.8rem,5vw,4.2rem);
+  }
+  @media (max-width:820px){
+    .hero .scrim{ background: linear-gradient(180deg,
+      rgba(236,225,206,.90) 0%, rgba(236,225,206,.82) 50%, rgba(236,225,206,.92) 100%); }
+    .hero .leather-tex{ -webkit-mask-image:none; mask-image:none; opacity:.8; }
+  }
+  .hero h1{
+    font-family:"Nanum Gothic", serif; font-weight:800; color:var(--navy);
+    font-size: clamp(2.5rem, 6.4vw, 5.2rem); line-height:1.08; letter-spacing:-0.015em; margin:0 0 1.4rem;
+  }
+  .hero h1 .sub{
+    display:block; font-family:"Nanum Gothic",sans-serif; color:var(--tan-d);
+    font-size: clamp(1.05rem, 2.4vw, 1.6rem); font-weight:700; margin-top:1rem; line-height:1.5;
+  }
+  .lead{ max-width:46ch; color:var(--ink); font-size: clamp(1.02rem,1.3vw,1.18rem); margin:0 0 2rem; }
+
+  /* 줄자(tape measure) 0–50 */
+  .tape{ position:relative; margin: 1.8rem 0 2.2rem; }
+  .tape .band{
+    position:relative; height:58px; border-radius:4px;
+    background: linear-gradient(#fbf4e6, #f1e4cb);
+    border:1px solid #d9c49b;
+    box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgba(124,74,36,.14);
+    overflow:hidden;
+  }
+  /* 눈금: 1칸=2%(=1단위, 총 50) / 5·10단위 강조 */
+  .tape .ticks{ position:absolute; left:16px; right:16px; top:0; height:100%; }
+  .tape .ticks i{ position:absolute; top:0; width:1px; background: var(--navy); opacity:.75; }
+  .tape .labs{ position:absolute; left:16px; right:16px; top:0; height:100%; }
+  .tape .lab{ position:absolute; top:30px; transform:translateX(-50%);
+    font-size:.82rem; font-weight:700; color:var(--navy); font-variant-numeric:tabular-nums; }
+  .tape .tip{ position:absolute; left:0; top:0; bottom:0; width:10px; background:var(--tan); }
+  .tape .fifty{ position:absolute; right:8px; top:8px; font-family:"Nanum Gothic",serif;
+    font-weight:800; color:var(--tan-d); font-size:1.1rem; }
+  .tape-cap{ margin:.6rem 0 0; font-size:.92rem; color:var(--steel); }
+
+  .cta-row{ display:flex; flex-wrap:wrap; gap:.9rem 1rem; align-items:center; }
+  .btn{
+    display:inline-flex; align-items:center; gap:.6rem; text-decoration:none;
+    font-weight:700; font-size:1.06rem; padding:.9rem 1.5rem; border-radius:4px;
+    background:var(--navy); color:#fff; border:1px solid var(--navy); transition:.18s;
+  }
+  .btn:hover{ background:var(--navy-d); transform:translateY(-1px); }
+  .btn .num{ font-variant-numeric:tabular-nums; }
+  .call-btn{ margin-top:1.1rem; font-size:1.18rem; padding:1rem 1.8rem; }
+  .call-btn .num{ font-weight:800; }
+  .btn-ghost{ background:transparent; color:var(--navy); }
+  .btn-ghost:hover{ background:rgba(22,58,89,.08); transform:none; }
+
+  /* ───────── 공통 ───────── */
+  section{ padding: clamp(3.4rem,7vw,6rem) 0; }
+  .eyebrow{ font-family:"Nanum Gothic",serif; color:var(--tan-d); font-size:1.02rem; font-weight:700; margin:0 0 1rem; }
+  h2.sec{ font-family:"Nanum Gothic",serif; font-weight:800; color:var(--navy);
+    font-size: clamp(1.9rem,4.2vw,3rem); line-height:1.16; margin:0 0 1.3rem; letter-spacing:-0.01em; }
+  .sec-intro{ max-width:var(--measure); color:var(--ink); margin:0 0 2.6rem; }
+
+  /* 소개 / 50년 */
+  .intro-grid{ display:grid; grid-template-columns:1.3fr .9fr; gap:clamp(2rem,5vw,4rem); align-items:start; }
+  .intro-statement{ font-family:"Nanum Gothic",serif; font-weight:700; color:var(--navy);
+    font-size:clamp(1.45rem,3.2vw,2.2rem); line-height:1.55; margin:0; }
+  .intro-statement em{ font-style:normal; color:var(--tan); }
+  .facts{ margin:0; padding:0; }
+  .facts div{ display:flex; justify-content:space-between; gap:1rem; padding:.95rem 0; border-top:1px solid var(--line); }
+  .facts div:last-child{ border-bottom:1px solid var(--line); }
+  .facts dt{ color:var(--steel); font-size:.95rem; }
+  .facts dd{ margin:0; font-weight:700; color:var(--navy); text-align:right; }
+  @media (max-width:760px){ .intro-grid{ grid-template-columns:1fr; } }
+
+  /* 재단 방식 — 사진 카드 3 */
+  .methods{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
+  .method{ background:var(--paper); border:1px solid var(--line); border-radius:8px; overflow:hidden;
+    display:flex; flex-direction:column; transition:box-shadow .2s, transform .2s; }
+  .method:hover{ box-shadow:0 14px 30px rgba(20,40,60,.12); transform:translateY(-2px); }
+  .method .ph{ aspect-ratio:4/3; overflow:hidden; background:var(--mist); }
+  .method .ph img{ width:100%; height:100%; object-fit:cover; }
+  .method .body{ padding:1.4rem 1.4rem 1.6rem; }
+  .method h3{ font-family:"Nanum Gothic",serif; font-weight:800; color:var(--navy);
+    font-size:clamp(1.35rem,2.4vw,1.7rem); margin:0; display:flex; align-items:baseline; gap:.5rem; }
+  .method h3 .en{ font-family:"Nanum Gothic",sans-serif; font-weight:600; font-size:.72rem; color:var(--tan); letter-spacing:.06em; }
+  .method p{ margin:.7rem 0 0; font-size:.99rem; color:var(--ink); }
+  @media (max-width:760px){ .methods{ grid-template-columns:1fr; } }
+
+  /* 취급 소재 — 진한 가죽 질감 밴드 */
+  .materials{ position:relative; overflow:hidden; background:var(--tan-d); color:#F5ECDD; }
+  .materials .wrap{ position:relative; z-index:1; }
+  .materials .eyebrow{ color:#E7C9A0; }
+  .materials h2.sec{ color:#FBF4E8; }
+  .mat-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(2rem,5vw,3.5rem); align-items:center; }
+  .mat-list{ display:flex; flex-wrap:wrap; gap:1.4rem 0; margin:1.4rem 0 0; padding:0; list-style:none; }
+  .mat-list li{ font-family:"Nanum Gothic",serif; font-weight:800; font-size:clamp(1.7rem,4.4vw,3rem);
+    line-height:1; padding:.1rem 1.5rem; border-left:2px solid #E7C9A0; color:#FBF4E8; }
+  .mat-list li:first-child{ padding-left:0; border-left:0; }
+  .mat-list li small{ display:block; font-family:"Nanum Gothic",sans-serif; font-weight:500; font-size:.9rem; color:#E7C9A0; margin-top:.5rem; }
+  .mat-photo{ border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 16px 36px rgba(0,0,0,.3); aspect-ratio:4/3; }
+  .mat-photo img{ width:100%; height:100%; object-fit:cover; }
+  @media (max-width:760px){ .mat-grid{ grid-template-columns:1fr; } }
+
+  /* 진행 안내 */
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; margin:0; padding:0; }
+  .steps li{ list-style:none; }
+  .step .seq{ color:var(--tan); font-weight:800; font-family:"Nanum Gothic",serif; font-size:1.05rem; }
+  .step h4{ font-family:"Nanum Gothic",serif; color:var(--navy); font-size:1.15rem; margin:.3rem 0 .4rem; }
+  .step p{ margin:0; color:var(--ink); font-size:.98rem; }
+  @media (max-width:680px){ .steps{ grid-template-columns:1fr; gap:1.2rem; } }
+  .notice{ margin-top:2.4rem; padding:1.1rem 1.3rem; border:1px solid var(--line);
+    border-left:3px solid var(--tan); border-radius:4px; background:var(--mist); font-weight:600; color:var(--navy); }
+
+  /* 작업 현장 갤러리 */
+  .gallery{ background:var(--mist); }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:.5rem; }
+  .grid3 figure{ margin:0; border-radius:8px; overflow:hidden; border:1px solid var(--line); background:#fff; }
+  .grid3 .ph{ aspect-ratio:4/3; overflow:hidden; }
+  .grid3 img{ width:100%; height:100%; object-fit:cover; }
+  .grid3 figcaption{ padding:.7rem .9rem; font-size:.88rem; color:var(--steel); }
+  @media (max-width:680px){ .grid3{ grid-template-columns:1fr 1fr; } }
+
+  /* 연락처 */
+  .contact .eyebrow{ color:var(--tan-d); }
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.8rem,4vw,3.5rem); align-items:start; }
+  .big-call{ font-family:"Nanum Gothic",serif; font-weight:800; color:var(--navy);
+    font-size:clamp(1.5rem,3.6vw,2.1rem); text-decoration:none; display:inline-block; font-variant-numeric:tabular-nums; }
+  .contact dl{ margin:1.6rem 0 0; display:grid; grid-template-columns:auto 1fr; gap:0 1.4rem; }
+  .contact dt{ color:var(--steel); font-weight:700; padding:.7rem 0; border-top:1px solid var(--line); }
+  .contact dd{ margin:0; padding:.7rem 0; border-top:1px solid var(--line); font-weight:600; color:var(--ink); }
+  .locate-card{ position:relative; border:1px solid var(--line); border-radius:6px; min-height:300px;
+    display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(1.6rem,4vw,2.4rem);
+    background:
+      repeating-linear-gradient(0deg, transparent 0 23px, rgba(110,70,36,.06) 23px 24px),
+      repeating-linear-gradient(90deg, transparent 0 23px, rgba(110,70,36,.06) 23px 24px),
+      #F6F0E7; }
+  .locate-pin{ position:absolute; top:1.6rem; left:1.6rem; width:20px; height:20px;
+    border-radius:50% 50% 50% 0; background:var(--tan); transform:rotate(-45deg); box-shadow:0 6px 16px rgba(169,106,48,.4); }
+  .locate-pin::after{ content:""; position:absolute; inset:6px; background:#F6F0E7; border-radius:50%; }
+  .locate-addr{ font-family:"Nanum Gothic",serif; font-weight:700; color:var(--navy);
+    font-size:clamp(1.3rem,3.2vw,1.8rem); line-height:1.45; margin:0 0 1.3rem; }
+  .locate-addr span{ color:var(--tan-d); font-size:.72em; }
+  .locate-btns{ display:flex; gap:.7rem; flex-wrap:wrap; }
+  .locate-btns a{ text-decoration:none; font-weight:700; font-size:.98rem; padding:.72rem 1.25rem;
+    border-radius:4px; background:var(--navy); color:#fff; transition:.2s; }
+  .locate-btns a:hover{ background:var(--tan); }
+  .map-embed{ aspect-ratio:4/3; border-radius:6px; overflow:hidden; border:1px solid var(--line); background:var(--mist); }
+  .map-embed iframe{ width:100%; height:100%; border:0; display:block; }
+  .map-links{ margin-top:.9rem; }
+  .map-links a{ font-size:.92rem; padding:.6rem 1.05rem; }
+  @media (max-width:760px){ .contact-grid{ grid-template-columns:1fr; } }
+
+  /* 푸터 */
+  footer{ background:var(--navy-d); color:#C7D2DC; padding:3rem 0; }
+  footer .wrap{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+  footer .brand{ color:#fff; }
+  footer .brand::before{ background:var(--tan); }
+  footer .tags{ opacity:.65; max-width:48ch; font-size:.9rem; }
+
+  :focus-visible{ outline:3px solid var(--tan); outline-offset:3px; border-radius:2px; }
+</style>
+</head>
+<body>
+
+<!-- 가죽 질감 필터 정의 -->
+<svg class="defs" aria-hidden="true">
+  <filter id="leatherLight" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.55 0.62" numOctaves="4" seed="11" stitchTiles="stitch" result="n"/>
+    <feDiffuseLighting in="n" surfaceScale="1.3" diffuseConstant="1.05" lighting-color="#efe4cf" result="l">
+      <feDistantLight azimuth="235" elevation="60"/>
+    </feDiffuseLighting>
+    <feColorMatrix in="l" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.7 0"/>
+  </filter>
+  <filter id="leatherDark" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.5 0.58" numOctaves="4" seed="7" stitchTiles="stitch" result="n"/>
+    <feDiffuseLighting in="n" surfaceScale="2" diffuseConstant="1.1" lighting-color="#8a572c" result="l">
+      <feDistantLight azimuth="235" elevation="55"/>
+    </feDiffuseLighting>
+    <feColorMatrix in="l" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.85 0"/>
+  </filter>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">대호산업</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="images/01_cover.jpg" alt="긴 재단대 위에 원단을 길게 펼쳐 재단을 준비한 대호산업 작업장" width="966" height="1288" fetchpriority="high" />
+    </div>
+    <div class="scrim" aria-hidden="true"></div>
+    <svg class="leather-tex" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" filter="url(#leatherLight)"/></svg>
+    <div class="wrap">
+      <div class="hero-grid">
+        <h1>재단 하나로,<br />50년을 이어왔습니다.
+          <span class="sub">공정의 첫 단계, 정확한 재단.</span>
+        </h1>
+
+        <!-- 줄자 -->
+        <div class="tape" aria-hidden="true">
+          <div class="band">
+            <span class="tip"></span>
+            <div class="ticks" id="ticks"></div>
+          </div>
+          <div class="labs" id="labs"></div>
+        </div>
+        <p class="tape-cap">50년을 재어 온 정확함. 수량과 소재에 꼭 맞게 잘라 드립니다.</p>
+
+        <p class="lead">철형과 프레스, 그리고 손재단. 가죽과 PVC, 레자까지 다양한 원단을 모양 그대로 정확하게 잘라 드립니다.</p>
+
+        <div class="cta-row">
+          <a class="btn" href="#methods">재단 방식 보기</a>
+          <a class="btn btn-ghost" href="#contact">오시는 길 · 연락처</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 소개 -->
+  <section>
+    <div class="wrap">
+      <div class="intro-grid">
+        <div>
+          <p class="eyebrow">대호산업</p>
+          <p class="intro-statement">50년 동안 재단 한 가지에만 매달렸습니다. 수량이 많든 적든, 소재가 까다롭든, <em>맞는 방법으로 정확하게</em> 잘라 내는 일을 해 왔습니다.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>경력</dt><dd>약 50년</dd></div>
+          <div><dt>전문</dt><dd>가죽·원단 재단 임가공</dd></div>
+          <div><dt>방식</dt><dd>철형 · 프레스 · 손재단</dd></div>
+          <div><dt>위치</dt><dd>서울 중랑구 면목동</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 재단 방식 -->
+  <section id="methods" style="background:var(--mist);">
+    <div class="wrap">
+      <p class="eyebrow">재단 방식</p>
+      <h2 class="sec">작업에 맞는 방법으로 진행합니다</h2>
+      <p class="sec-intro">같은 재단이라도 수량과 소재에 따라 맞는 방법이 다릅니다. 세 가지 방식을 모두 갖추고 있어, 양산부터 시제품까지 한곳에서 처리할 수 있습니다.</p>
+      <div class="methods">
+        <article class="method">
+          <div class="ph"><img src="images/04.jpg" alt="재단할 모양대로 제작된 철형(목형)" width="400" height="440" loading="lazy" /></div>
+          <div class="body">
+            <h3>철형 <span class="en">STEEL-RULE DIE</span></h3>
+            <p>재단할 모양대로 철형(목형)을 떠서 같은 조각을 대량으로 똑같이 찍어 냅니다. 수량이 많은 양산 작업에 가장 빠르고 정확합니다.</p>
+          </div>
+        </article>
+        <article class="method">
+          <div class="ph"><img src="images/05.jpg" alt="재단 프레스 기계와 재단된 원단" width="400" height="440" loading="lazy" /></div>
+          <div class="body">
+            <h3>프레스 <span class="en">PRESS CUTTING</span></h3>
+            <p>프레스로 눌러 두꺼운 가죽이나 여러 겹의 원단도 눌림·밀림 없이 깔끔하게 잘라 냅니다. 균일한 단면이 필요한 작업에 적합합니다.</p>
+          </div>
+        </article>
+        <article class="method">
+          <div class="ph"><img src="images/02.jpg" alt="긴 재단대에서 자를 대고 진행하는 손재단 작업대" width="400" height="440" loading="lazy" /></div>
+          <div class="body">
+            <h3>손재단 <span class="en">HAND CUTTING</span></h3>
+            <p>소량이나 시제품, 철형을 뜨기 어려운 까다로운 모양은 사람 손으로 한 장씩 재단합니다. 샘플 단계에서 특히 유용합니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 취급 소재 (가죽 질감 밴드) -->
+  <section class="materials">
+    <svg class="leather" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" filter="url(#leatherDark)"/></svg>
+    <div class="wrap">
+      <div class="mat-grid">
+        <div>
+          <p class="eyebrow">취급 소재</p>
+          <ul class="mat-list">
+            <li>가죽<small>천연가죽 · 소가죽</small></li>
+            <li>PVC<small>방수·내구 원단</small></li>
+            <li>레자<small>합성피혁(인조가죽)</small></li>
+          </ul>
+        </div>
+        <figure class="mat-photo" style="margin:0;">
+          <img src="images/09.jpg" alt="가죽, 레자, PVC 등 다루는 다양한 원단 롤" width="400" height="533" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 진행 안내 -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">진행 안내</p>
+      <h2 class="sec">상담부터 납품까지</h2>
+      <ol class="steps">
+        <li class="step"><span class="seq">1 상담</span><h4>수량 · 소재 · 도면 확인</h4><p>만들려는 수량과 소재, 도면(패턴)을 알려주시면 알맞은 재단 방식과 일정을 안내해 드립니다.</p></li>
+        <li class="step"><span class="seq">2 작업</span><h4>철형 · 프레스 · 손재단</h4><p>작업에 맞는 방식으로 재단을 진행합니다.</p></li>
+        <li class="step"><span class="seq">3 납품</span><h4>재단물 전달</h4><p>재단이 끝난 원단을 모양대로 정리해 전달해 드립니다.</p></li>
+      </ol>
+      <p class="notice">수량과 소재, 도면을 준비해 전화 주시면 빠르게 상담해 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- 작업 현장 -->
+  <section class="gallery">
+    <div class="wrap">
+      <p class="eyebrow">작업 현장</p>
+      <h2 class="sec">실제 작업장과 설비</h2>
+      <div class="grid3">
+        <figure><div class="ph"><img src="images/07.jpg" alt="모양별로 제작·보관 중인 철형(목형)" width="400" height="440" loading="lazy" /></div><figcaption>모양별 철형 보관</figcaption></figure>
+        <figure><div class="ph"><img src="images/06.jpg" alt="철형으로 떠낸 재단 패턴" width="400" height="440" loading="lazy" /></div><figcaption>철형으로 떠낸 패턴</figcaption></figure>
+        <figure><div class="ph"><img src="images/08.jpg" alt="재단을 기다리는 원단" width="400" height="533" loading="lazy" /></div><figcaption>재단 대기 원단</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 연락처 -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <p class="eyebrow">상담 · 오시는 길</p>
+          <h2 class="sec">전화 주세요</h2>
+          <a class="btn call-btn" href="tel:01062475179">상담 전화 <span class="num">010-6247-5179</span></a>
+          <dl>
+            <dt>작업</dt><dd>철형 · 프레스 · 손재단 임가공</dd>
+            <dt>결제</dt><dd>상담 후 안내</dd>
+            <dt>제조사</dt><dd>대호산업</dd>
+          </dl>
+        </div>
+        <div>
+          <div class="map-embed">
+            <iframe
+              title="대호산업 위치 — 서울 중랑구 면목동 172-96"
+              src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EB%9E%91%EA%B5%AC%20%EB%A9%B4%EB%AA%A9%EB%8F%99%20172-96&hl=ko&z=16&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <div class="locate-btns map-links">
+            <a href="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EB%9E%91%EA%B5%AC%20%EB%A9%B4%EB%AA%A9%EB%8F%99%20172-96" target="_blank" rel="noopener">구글 지도</a>
+            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A4%91%EB%9E%91%EA%B5%AC%20%EB%A9%B4%EB%AA%A9%EB%8F%99%20172-96" target="_blank" rel="noopener">네이버 지도</a>
+            <a href="https://map.kakao.com/?q=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EB%9E%91%EA%B5%AC%20%EB%A9%B4%EB%AA%A9%EB%8F%99%20172-96" target="_blank" rel="noopener">카카오맵</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top">대호산업</a>
+      <p style="margin:.6rem 0 0;">약 50년 가죽·원단 재단 전문 · 서울 중랑구 · 010-6247-5179</p>
+    </div>
+    <p class="tags">가죽 재단 · 원단 재단 · 철형 · 기계재단 · 손재단 · 프레스 · 임가공 · PVC · 레자가죽</p>
+  </div>
+</footer>
+
+<script>
+  // 줄자 눈금 생성: 0~50 (1칸=2%). 10단위 숫자 라벨.
+  (function(){
+    var ticks = document.getElementById('ticks');
+    var labs  = document.getElementById('labs');
+    if(!ticks) return;
+    for(var n=0; n<=50; n++){
+      var i = document.createElement('i');
+      var pct = n*2;                 // 0..100%
+      var major = (n % 10 === 0);
+      var mid   = (n % 5 === 0);
+      i.style.left = pct + '%';
+      i.style.height = major ? '26px' : (mid ? '17px' : '10px');
+      i.style.opacity = major ? '.9' : (mid ? '.75' : '.5');
+      ticks.appendChild(i);
+      if(major && n>0){
+        var l = document.createElement('span');
+        l.className = 'lab';
+        l.style.left = pct + '%';
+        l.textContent = n;
+        labs.appendChild(l);
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>
